@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Freepick Clone Image Search</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 text-gray-800 min-h-screen flex flex-col items-center py-10">
+
+  <div class="w-full max-w-3xl px-4 text-center">
+    <h1 class="text-4xl font-bold mb-6 text-blue-600">Freepick Clone Image Search</h1>
+
+    <div class="flex flex-col sm:flex-row gap-4 justify-center mb-8">
+      <input
+        type="text"
+        id="searchInput"
+        placeholder="Try 'nature', 'cars', 'mountains'..."
+        class="w-full sm:w-2/3 px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400"
+      />
+      <button
+        onclick="searchImages()"
+        class="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 transition"
+      >
+        Search
+      </button>
+    </div>
+
+    <div id="gallery" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6"></div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
