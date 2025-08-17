@@ -2,14 +2,16 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Freepick Clone Image Search</title>
   <script src="https://cdn.tailwindcss.com"></script>
 </head>
 <body class="bg-gray-100 text-gray-800 min-h-screen flex flex-col items-center py-10">
 
-  <div class="w-full max-w-3xl px-4 text-center">
+  <div class="w-full max-w-5xl px-4 text-center">
     <h1 class="text-4xl font-bold mb-6 text-blue-600">Freepick Clone Image Search</h1>
 
+    <!-- Search Input -->
     <div class="flex flex-col sm:flex-row gap-4 justify-center mb-8">
       <input
         type="text"
@@ -18,14 +20,29 @@
         class="w-full sm:w-2/3 px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400"
       />
       <button
-        onclick="searchImages()"
+        id="searchBtn"
         class="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 transition"
       >
         Search
       </button>
     </div>
 
-    <div id="gallery" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6"></div>
+    <!-- Gallery Grid -->
+    <div id="gallery" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4"></div>
+
+    <!-- Pagination -->
+    <div id="pagination" class="flex justify-center gap-2 my-6"></div>
+  </div>
+
+  <!-- Modal -->
+  <div id="modal" class="fixed inset-0 bg-black/70 backdrop-blur-sm hidden items-center justify-center z-50">
+    <div id="modalContent" class="relative flex flex-col items-center transform scale-90 opacity-0 transition-all duration-300">
+      <img id="modalImg" download="my-image.jpg" class="max-h-[80vh] max-w-[90vw] rounded-lg shadow-lg" src="" alt="">
+      <a id="downloadBtn" class="absolute bottom-4 left-4 bg-white p-2 rounded-full hover:bg-gray-200 text-lg" download>
+        &#128229;
+      </a>
+      <button onclick="closeModal()" class="absolute top-2 right-2 text-white text-2xl font-bold">&times;</button>
+    </div>
   </div>
 
   <script src="script.js"></script>
